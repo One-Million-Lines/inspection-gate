@@ -1,0 +1,8 @@
+inspection_id,part_id,station,variant,split,label,image_path,defect
+normal-train-a,FLANGE-normal-train-a,V-01,machined-steel,train,good,normal-train-a.png,none
+normal-train-b,FLANGE-normal-train-b,V-01,machined-steel,train,good,normal-train-b.png,none
+normal-train-c,FLANGE-normal-train-c,V-01,machined-steel,train,good,normal-train-c.png,none
+normal-test,FLANGE-normal-test,V-01,machined-steel,test,good,normal-test.png,none
+scratch-test,FLANGE-scratch-test,V-01,machined-steel,test,defective,scratch-test.png,scratch
+missing-hole-test,FLANGE-missing-hole-test,V-01,machined-steel,test,defective,missing-hole-test.png,missing-hole
+oxidation-test,FLANGE-oxidation-test,V-01,machined-steel,test,defective,oxidation-test.png,oxidation

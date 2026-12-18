@@ -1,0 +1,7 @@
+{
+  "version": "flange-synthetic-v1",
+  "review_at": 0.065,
+  "reject_at": 0.18,
+  "review_capacity": 3,
+  "deadline_ms": 2000
+}

@@ -15,6 +15,7 @@ From a checkout, using Python 3.10+ (the core has zero third-party dependencies)
 ```bash
 python -m inspection_gate evaluate examples/scores.csv --policy examples/policy.json --out output/shift
 python -m inspection_gate image-demo --out output/vision
+python -m pip install -r requirements-test.txt
 python -m unittest discover -s tests -v
 ```
 
@@ -80,6 +81,25 @@ Use the calibration results to choose and freeze a policy before evaluating the 
 - Compare baseline and candidate predictions with [Station Shadow](https://github.com/One-Million-Lines/station-shadow).
 
 The included fixture is fictional and the image experiment uses generated targets. This release is an offline evaluation toolkit. Production acceptance requires representative independent samples, measurement of complete camera-to-decision latency, calibrated operating thresholds, and plant-specific approval. Review outcomes remain unresolved until a qualified reviewer supplies a decision.
+
+## Machined-flange inspection fixtures
+
+| Normal flange | Scratch | Missing hole | Oxidation |
+| --- | --- | --- | --- |
+| ![Normal flange](examples/synthetic_images/normal-test.png) | ![Scratch](examples/synthetic_images/scratch-test.png) | ![Missing hole](examples/synthetic_images/missing-hole-test.png) | ![Oxidation](examples/synthetic_images/oxidation-test.png) |
+
+Three distinct normal training PNGs and four held-out inspection PNGs represent an aligned machined flange. The test scores the images through the median-reference model, verifies that the healthy sample passes, and checks that each of the three defect types reaches review or reject.
+
+All images are deterministic, procedurally generated test fixtures with explicit expected results. They do not represent photographs of customer equipment. The images, manifest and generation script are committed to the repository.
+
+```bash
+python -m pip install -r requirements-test.txt
+python -m inspection_gate score-images examples/synthetic_images/manifest.csv --model-version flange-reference-v1 --out output/flange-model
+python -m inspection_gate evaluate output/flange-model/scores.csv --policy examples/synthetic_images/policy.json --out output/flange-report
+python -m unittest discover -s tests -v
+```
+
+The source generator can be run with `python -m examples.generate_synthetic_images` from the repository root. Existing committed fixtures can be tested without regenerating them. See the manifest under `examples/synthetic_images/` for sample-level context and expected results.
 
 ## License
 

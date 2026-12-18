@@ -100,7 +100,7 @@ def read_image(path: Path) -> list[int]:
         raise ValueError("PNG/JPEG/TIFF images require the optional images extra: pip install '.[images]'") from exc
     with Image.open(path) as source:
         image = source.convert("L").resize((SIZE, SIZE), Image.Resampling.BILINEAR)
-        return list(image.getdata())
+        return list(image.tobytes())
 
 
 def score_manifest(manifest: Path, output: Path, model_version: str) -> Path:
