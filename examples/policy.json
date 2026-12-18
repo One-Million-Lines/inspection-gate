@@ -1,0 +1,7 @@
+{
+  "version": "shift-v1",
+  "review_at": 0.4,
+  "reject_at": 0.8,
+  "review_capacity": 10,
+  "deadline_ms": 50
+}

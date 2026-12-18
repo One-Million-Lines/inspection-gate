@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inspection-gate"
+version = "0.1.0"
+description = "Evaluate industrial vision inspection policies"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "AI.DATA.VISION"}]
+dependencies = []
+keywords = ["industrial-ai", "manufacturing", "computer-vision"]
+
+[project.optional-dependencies]
+images = ["Pillow>=10"]
+
+[project.urls]
+Repository = "https://github.com/One-Million-Lines/inspection-gate"
+Homepage = "https://ai-data-vision.fragrant-poetry-678a.workers.dev/"
+
+[project.scripts]
+inspection-gate = "inspection_gate.__main__:main"
+
+[tool.setuptools]
+packages = ["inspection_gate"]
